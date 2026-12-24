@@ -28,3 +28,6 @@ lang: ja
 format:
   html:
     theme: [darkly, custom.scss]
+    include-in-header:
+      - text: |
+          <meta name="google-site-verification" content="5e9-vssqrYTKMbzUs-aJNfG5njg8WDWlEQy52uoEovo" />
