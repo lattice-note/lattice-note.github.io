@@ -4,5 +4,11 @@
     "items": [
       "/blog/2026-12-24-hello.html"
     ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/blog/2026-12-24-hello.html"
+    ]
   }
 ]

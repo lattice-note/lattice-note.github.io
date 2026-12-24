@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -46,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3d6d1d8cdcb3593c67a25ce22cb51d33.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a6c5e1d56154cfb0df280c4a72d0a690.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +76,29 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "サーチ"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-latest .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-latest'] = new List('listing-latest', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <style>
 
       .quarto-title-block .quarto-title-banner {
@@ -83,15 +108,44 @@ background-size: cover;
 </style>
 <meta name="google-site-verification" content="5e9-vssqrYTKMbzUs-aJNfG5njg8WDWlEQy52uoEovo">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Lattice Note">
-<meta property="og:description" content="材料科学の備忘録">
+<meta property="og:description" content="材料科学と計算科学の探究ノート">
 <meta property="og:image" content="https://lattice-note.github.io/images/header.png">
 <meta property="og:site_name" content="Lattice Note">
 <meta property="og:image:height" content="500">
 <meta property="og:image:width" content="1500">
 <meta name="twitter:title" content="Lattice Note">
-<meta name="twitter:description" content="材料科学の備忘録">
+<meta name="twitter:description" content="材料科学と計算科学の探究ノート">
 <meta name="twitter:image" content="https://lattice-note.github.io/images/header.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -144,7 +198,7 @@ background-size: cover;
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Lattice Note</h1>
-            <p class="subtitle lead">材料科学の備忘録</p>
+            <p class="subtitle lead">材料科学と計算科学の探究ノート</p>
                       </div>
   </div>
     
@@ -170,6 +224,51 @@ background-size: cover;
 
 <p>材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。</p>
 <p>目標は、物性物理とMIを掛け合わせる研究者です。</p>
+<p><a href="./papers.html" class="home-button">Papers を見る</a> <a href="./blog.html" class="home-button">Blog を読む</a> <a href="https://x.com/lattice_note" class="home-button">X</a></p>
+<div class="grid">
+<section id="新着記事" class="level2 g-col-12 g-col-md-7">
+<h2 class="anchored" data-anchor-id="新着記事">新着記事</h2>
+<div id="listing-latest" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-1">
+<div class="g-col-1" data-index="0" data-categories="JUU4JTg3JUFBJUU1JUI3JUIxJUU3JUI0JUI5JUU0JUJCJThC" data-listing-date-sort="1798038000000" data-listing-file-modified-sort="1798077910598" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="4">
+<a href="./blog/2026-12-24-hello.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./images/header.png" class="thumbnail-image card-img" style="height: 130px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+はじめまして
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('JUU4JTg3JUFBJUU1JUI3JUIxJUU3JUI0JUI5JUU0JUJCJThC'); return false;">自己紹介</div>
+
+</div>
+<div class="card-text listing-description">
+<p>自己紹介と、このサイトで書いていくこと</p>
+</div>
+<div class="card-attribution card-text-small end">
+<div class="listing-date">
+2026/12/24
+</div>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">一致なし</div>
+</div>
+</section>
+<section id="今やっていること" class="level2 g-col-12 g-col-md-5">
+<h2 class="anchored" data-anchor-id="今やっていること">今やっていること</h2>
+<div class="now-box">
+<p><strong>勉強中</strong>：力学、Python、線形代数学、確率・統計、その他数学</p>
+<p>更新：2026年12月</p>
+</div>
+</section>
+</div>
+
 
 
 

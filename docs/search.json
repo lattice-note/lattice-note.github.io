@@ -39,7 +39,7 @@
     "href": "index.html",
     "title": "Lattice Note",
     "section": "",
-    "text": "材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。\n目標は、物性物理とMIを掛け合わせる研究者です。"
+    "text": "材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。\n目標は、物性物理とMIを掛け合わせる研究者です。\nPapers を見る Blog を読む X"
   },
   {
     "objectID": "papers.html",
@@ -54,5 +54,19 @@
     "title": "Blog",
     "section": "",
     "text": "材料科学やPython、その他基本的な数学、物理など何でも書いていきます\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "index.html#新着記事",
+    "href": "index.html#新着記事",
+    "title": "Lattice Note",
+    "section": "新着記事",
+    "text": "新着記事\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "index.html#今やっていること",
+    "href": "index.html#今やっていること",
+    "title": "Lattice Note",
+    "section": "今やっていること",
+    "text": "今やっていること\n\n勉強中：力学、Python、線形代数学、確率・統計、その他数学\n更新：2026年12月"
   }
 ]
