@@ -130,6 +130,16 @@ window.Quarto = {
 };
 </script>
 
+<meta property="og:title" content="Blog – Lattice Note">
+<meta property="og:description" content="材料科学を学ぶ学部2年の備忘録">
+<meta property="og:image" content="https://lattice-note.github.io/images/header.png">
+<meta property="og:site_name" content="Lattice Note">
+<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="1500">
+<meta name="twitter:title" content="Blog – Lattice Note">
+<meta name="twitter:description" content="材料科学を学ぶ学部2年の備忘録">
+<meta name="twitter:image" content="https://lattice-note.github.io/images/header.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
@@ -159,6 +169,13 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link active" href="./blog.html" aria-current="page"> 
 <span class="menu-text">Blog</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/自分のID"> <i class="bi bi-twitter-x" role="img" aria-label="X">
+</i> 
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -306,7 +323,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/lattice-note\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

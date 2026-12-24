@@ -4,6 +4,12 @@ project:
 
 website:
   title: "Lattice Note"
+  site-url: https://lattice-note.github.io
+  description: "材料科学を学ぶ学部2年の備忘録"
+  image: images/header.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   navbar:
     left:
       - text: "ホーム"
@@ -12,8 +18,13 @@ website:
         href: papers.qmd
       - text: "Blog"
         href: blog.qmd
+    right:
+      - icon: twitter-x
+        href: https://x.com/自分のID
+        aria-label: "X"
 
 lang: ja
+
 format:
   html:
     theme: [darkly, custom.scss]
