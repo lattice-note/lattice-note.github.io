@@ -1,0 +1,11 @@
+---
+title: "Blog"
+listing:
+  contents: blog
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  fields: [image, date, title, description, categories]
+  categories: true
+---
+材料科学やPython、その他基本的な数学、物理など何でも書いていきます

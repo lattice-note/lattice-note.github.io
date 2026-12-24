@@ -1,0 +1,19 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Lattice Note"
+  navbar:
+    left:
+      - text: "ホーム"
+        href: index.qmd
+      - text: "Papers"
+        href: papers.qmd
+      - text: "Blog"
+        href: blog.qmd
+
+lang: ja
+format:
+  html:
+    theme: [darkly, custom.scss]

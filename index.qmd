@@ -1,0 +1,10 @@
+---
+title: "Lattice Note"
+subtitle: "材料科学の備忘録"
+title-block-banner: images/header.png
+---
+
+材料科学を学ぶ学部2年のサイトです。
+読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。
+
+目標は、物性物理とMIを掛け合わせる研究者です。

@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+$body-bg: #03041b;     // ページの背景（回折像の端と同じ色）
+$body-color: #e6edf5;  // 本文の文字
+$navbar-bg: #14213d;   // メニューの背景
+$navbar-fg: #ffffff;   // メニューの文字
+$navbar-hl: #f2a93b;   // 今いるページの文字
+$link-color: #7cc7e8;  // リンク（水色）
+/*-- scss:rules --*/
+.quarto-grid-item {
+  background-color: #0f1c38;      // カードの背景
+  border: 1px solid #2b4570;      // カードの枠
+  border-radius: 10px;            // 角の丸み
+  overflow: hidden;
+}
+.quarto-grid-item:hover {
+  border-color: #f2a93b;          // マウスを乗せたときの枠
+}
+.quarto-grid-item .listing-title {
+  color: #ffffff;
+  font-weight: 700;
+}
+.quarto-grid-item .listing-date,
+.quarto-grid-item .listing-category {
+  color: #a9c1dc !important;      // 日付と分類の文字
+}
