@@ -20,7 +20,7 @@ website:
         href: blog.qmd
     right:
       - icon: twitter-x
-        href: https://x.com/自分のID
+        href: https://x.com/lattice_note
         aria-label: "X"
 
 lang: ja
