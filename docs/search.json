@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "blog/2026-12-24-hello.html",
+    "href": "blog/2026-12-24-hello.html",
+    "title": "はじめまして",
+    "section": "",
+    "text": "国立大学で材料科学を勉強している学部2年生です（2026年12月現在）。 今は、材料のデータをML（機械学習）で解析する勉強をしています。"
+  },
+  {
+    "objectID": "blog/2026-12-24-hello.html#自分について",
+    "href": "blog/2026-12-24-hello.html#自分について",
+    "title": "はじめまして",
+    "section": "",
+    "text": "国立大学で材料科学を勉強している学部2年生です（2026年12月現在）。 今は、材料のデータをML（機械学習）で解析する勉強をしています。"
+  },
+  {
+    "objectID": "blog/2026-12-24-hello.html#なぜ材料科学とmiなのか",
+    "href": "blog/2026-12-24-hello.html#なぜ材料科学とmiなのか",
+    "title": "はじめまして",
+    "section": "なぜ材料科学とMIなのか",
+    "text": "なぜ材料科学とMIなのか\nもともと、MLに興味はありませんでした。しかし、新しい材料を効率よく探す方法であるMI（マテリアルズ・インフォマティクス）にNIMSで出会い、そこからこの沼にはまり始めてしまいました。"
+  },
+  {
+    "objectID": "blog/2026-12-24-hello.html#このサイトで書くこと",
+    "href": "blog/2026-12-24-hello.html#このサイトで書くこと",
+    "title": "はじめまして",
+    "section": "このサイトで書くこと",
+    "text": "このサイトで書くこと\n自分のやっていることに関連する論文の内容や解説に加えて、絶賛勉強中のPythonやML、基本的な数学や物理についても書いていきたいと思います。"
+  },
+  {
+    "objectID": "blog/2026-12-24-hello.html#これからの目標",
+    "href": "blog/2026-12-24-hello.html#これからの目標",
+    "title": "はじめまして",
+    "section": "これからの目標",
+    "text": "これからの目標\n目標は、物性物理とMIを掛け合わせる研究者になることです。 材料科学で一番面白いと思っているのが、物性物理学です。それにMIを組み合わせれば、さまざまな社会問題の早い解決につながる新しい材料を開発できると考えています。"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Lattice Note",
+    "section": "",
+    "text": "材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。\n目標は、物性物理とMIを掛け合わせる研究者です。\nPapers を見る Blog を読む X"
+  },
+  {
+    "objectID": "index.html#新着記事",
+    "href": "index.html#新着記事",
+    "title": "Lattice Note",
+    "section": "新着記事",
+    "text": "新着記事\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "index.html#今やっていること",
+    "href": "index.html#今やっていること",
+    "title": "Lattice Note",
+    "section": "今やっていること",
+    "text": "今やっていること\n\n勉強中：力学、Python、線形代数学、確率・統計、その他数学\n更新：2026年12月"
+  },
+  {
+    "objectID": "papers.html",
+    "href": "papers.html",
+    "title": "Papers",
+    "section": "",
+    "text": "読んだ論文の内容と、自分なりの解釈をまとめています。"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "材料科学やPython、その他基本的な数学、物理など何でも書いていきます\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  }
+]
