@@ -23,3 +23,31 @@ $link-color: #7cc7e8;  // リンク（水色）
 .quarto-grid-item .listing-category {
   color: #a9c1dc !important;      // 日付と分類の文字
 }
+// ホームのボタン
+.home-button {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  margin: 0.4rem 0.5rem 0.4rem 0;
+  border: 1px solid #7cc7e8;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.home-button:hover {
+  border-color: #f2a93b;
+  color: #f2a93b;
+}
+
+// 「今やっていること」の箱
+.now-box {
+  padding: 1.2rem 1.4rem 0.4rem;
+  background-color: #0f1c38;
+  border: 1px solid #2b4570;
+  border-radius: 10px;
+}
+
+// ホームの回折像を大きく見せる
+.quarto-title-banner {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}

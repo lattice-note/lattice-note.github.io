@@ -1,10 +1,47 @@
 ---
 title: "Lattice Note"
-subtitle: "材料科学の備忘録"
+subtitle: "材料科学と計算科学の探究ノート"
 title-block-banner: images/header.png
+toc: false
+listing:
+  id: latest
+  contents:
+    - blog
+    - papers
+  sort: "date desc"
+  type: grid
+  grid-columns: 1
+  image-height: 130px
+  max-items: 3
+  fields: [image, date, title, description, categories]
 ---
 
 材料科学を学ぶ学部2年のサイトです。
 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。
 
 目標は、物性物理とMIを掛け合わせる研究者です。
+
+[Papers を見る](papers.qmd){.home-button} [Blog を読む](blog.qmd){.home-button} [X](https://x.com/lattice_note){.home-button}
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-7}
+## 新着記事
+
+::: {#latest}
+:::
+:::
+
+::: {.g-col-12 .g-col-md-5}
+## 今やっていること
+
+::: {.now-box}
+**勉強中**：力学、Python
+
+**次に書く記事**：同じ大きさの球でも、材料で落ち方は変わる？
+
+更新：2026年12月
+:::
+:::
+
+:::
