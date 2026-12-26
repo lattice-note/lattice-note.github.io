@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lattice-note.github.io/blog/2026-12-24-hello.html</loc>
-    <lastmod>2026-12-24T02:05:10.598Z</lastmod>
+    <loc>https://lattice-note.github.io/code.html</loc>
+    <lastmod>2026-12-26T09:36:14.095Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lattice-note.github.io/blog/2026-12-26-crystal.html</loc>
+    <lastmod>2026-12-26T09:37:11.065Z</lastmod>
   </url>
   <url>
     <loc>https://lattice-note.github.io/index.html</loc>
@@ -15,5 +19,9 @@
   <url>
     <loc>https://lattice-note.github.io/blog.html</loc>
     <lastmod>2026-12-24T02:04:52.282Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lattice-note.github.io/blog/2026-12-24-hello.html</loc>
+    <lastmod>2026-12-24T02:05:10.598Z</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,10 @@
+---
+title: "Code"
+description: "記事で使ったコードの置き場"
+---
+
+| コード | 内容 | 記事 |
+|---|---|---|
+| [crystal_structures.py](code/crystal_structures.py){download="crystal_structures.py"} | BCC・FCC・HCPを3Dで描く | [記事を読む](blog/2026-12-26-crystal.qmd) |
+
+動かすには、`numpy`と`plotly`が必要です。

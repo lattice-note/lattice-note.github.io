@@ -1,0 +1,253 @@
+---
+image: crystal-header.png
+title: "BCC・FCC・HCPをPythonで3D可視化してみた"
+description: "代表的な3つの金属結晶を、Plotlyで描いてみた"
+date: 2026-12-26
+categories: [Python, 結晶]
+format:
+  html:
+    code-fold: true
+    code-summary: "コードを見る"
+    html-math-method: mathml
+---
+
+# はじめに
+
+今回は、Xのアイコン画像にしている以下の結晶構造の画像に関連して、金属結晶のBCC（体心立方格子）、FCC（面心立方格子）、HCP（六方最密構造）の3つを、Pythonの外部ライブラリPlotlyを使って3Dで可視化してみました。
+
+コードは基本的に自分で書き、詰まったところはAIにヒントをもらいました。
+
+![Xのアイコン画像](icon.png){width=300 fig-align="center"}
+
+
+# BCC
+
+BCCはBody-Centered Cubicの略で、日本語では体心立方格子といいます。高校の化学基礎でも出てくる構造です。
+
+常温でこの結晶構造をとる金属単体の例としては、鉄（$\alpha$-Fe）、クロム（Cr）、タングステン（W）、ナトリウム（Na）などが知られています。ここでは、$\alpha$-Feを例に可視化してみました。
+
+そもそも、同じ金属単体でも、温度によって安定な結晶構造が変化することがあります。鉄の場合、室温では$\alpha$-Feが安定ですが、大気圧で加熱していくと、約912℃でFCC構造の$\gamma$-Feに変わることが知られています。
+
+では、実際に$\alpha$-Feの構造を3Dで見ていきましょう。ここでは、格子定数を2.8665 Å（$= 2.8665 \times 10^{-10}$ m）としています。
+
+なお、図では見やすいように中心の原子の色を変えていますが、すべて同じFe原子です。
+
+
+```{python}
+import numpy as np
+import plotly.graph_objects as go
+
+LATTICE_CONST = 2.8665 # 格子定数
+
+coordinate = np.array([[0,0,0],
+                      [1,0,0],
+                      [0,1,0],
+                      [1,1,0],
+                      [0,0,1],
+                      [1,0,1],
+                      [0,1,1],
+                      [1,1,1],
+                      [0.5,0.5,0.5]])
+
+coordinate *= LATTICE_CONST
+
+line = []
+
+color=["black"]*8
+color.append("blue")
+for i in range(len(coordinate)):
+    for j in range(i + 1, len(coordinate)):
+        distance = np.linalg.norm(coordinate[i] - coordinate[j])
+        if np.isclose(distance, LATTICE_CONST):
+            line.append(coordinate[i])
+            line.append(coordinate[j])
+            line.append([np.nan, np.nan, np.nan])
+
+line = np.array(line)
+
+
+fig = go.Figure(data=[go.Scatter3d(x=coordinate[:,0], y=coordinate[:,1], z=coordinate[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),
+                       go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])
+
+fig.update_layout(
+    showlegend=False,
+    height=600,
+    scene=dict(
+        xaxis=dict(range=[-0.5,3.4],title="X", backgroundcolor='rgb(240,240,240)'),
+        yaxis=dict(range=[-0.5,3.4],title="Y", backgroundcolor='rgb(240,240,240)'),
+        zaxis=dict(range=[-0.5,3.4],title="Z", backgroundcolor='rgb(240,240,240)')
+    ))
+
+
+fig.show()
+```
+
+
+# FCC
+
+FCCはFace-Centered Cubicの略で、日本語では面心立方格子といいます。立方体の8つの角と、6つの面の中心に原子がある構造です。
+
+常温でこの結晶構造をとる金属単体の例としては、アルミニウム（Al）、銅（Cu）、銀（Ag）、金（Au）、ニッケル（Ni）などが知られています。BCCのところで出てきた$\gamma$-Feも、このFCC構造です。ここでは、Alを例に可視化してみました。
+
+Alは鉄と違い、大気圧では、室温から融点（約660℃）までFCC構造のまま変わりません。
+
+では、実際にAlの構造を3Dで見ていきましょう。ここでは、格子定数を4.05 Å（$= 4.05 \times 10^{-10}$ m）としています。
+
+なお、図では見やすいように面の中心の原子の色を変えていますが、すべて同じAl原子です。
+
+BCCと比べると、単位格子に含まれる原子の数が違います。角の原子は8つの格子に、面の中心の原子は2つの格子に共有されているので、
+
+- BCC：$\frac{1}{8} \times 8 + 1 = 2$ 個
+- FCC：$\frac{1}{8} \times 8 + \frac{1}{2} \times 6 = 4$ 個
+
+となります。原子が空間を占める割合（充填率）も、BCCの約68%に対してFCCは約74%で、FCCのほうが原子が密に詰まっています。
+
+```{python}
+import numpy as np
+import plotly.graph_objects as go
+AL_LATTICE =4.05
+al_coor=np.array([[0,0,0],
+                      [1,0,0],
+                      [0,1,0],
+                      [1,1,0],
+                      [0,0,1],
+                      [1,0,1],
+                      [0,1,1],
+                      [1,1,1],
+                      [0.5,0.5,0],
+                      [0.5,0,0.5],
+                      [0,0.5,0.5],
+                      [1,0.5,0.5],
+                      [0.5,1,0.5],
+                      [0.5,0.5,1]])
+
+al_coor *= AL_LATTICE
+
+line=[]
+
+for i in range(8):
+    for j in range(i+1, 8):
+        distance = np.linalg.norm(al_coor[i] - al_coor[j])
+        if np.isclose(distance, AL_LATTICE):
+                    line.append(al_coor[i])
+                    line.append(al_coor[j])
+                    line.append([np.nan, np.nan, np.nan])
+
+line = np.array(line)
+
+
+color=["black"]*8
+for i in range(6):
+       color.append("blue")
+       
+fig = go.Figure(data=[go.Scatter3d(x=al_coor[:,0], y=al_coor[:,1], z=al_coor[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),
+                       go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])
+
+fig.update_layout(
+    showlegend=False,
+    height=600,
+    scene=dict(
+        xaxis=dict(range=[-0.5,AL_LATTICE+0.5],title="X", backgroundcolor='rgb(240,240,240)'),
+        yaxis=dict(range=[-0.5,AL_LATTICE+0.5],title="Y", backgroundcolor='rgb(240,240,240)'),
+        zaxis=dict(range=[-0.5,AL_LATTICE+0.5],title="Z", backgroundcolor='rgb(240,240,240)')
+    ))
+
+
+fig.show()
+```
+
+
+
+# HCP
+
+HCPはHexagonal Close-Packedの略で、日本語では六方最密構造といいます。六角柱の12個の角と上下の面の中心、そして中間の高さに3つの原子がある構造です。
+
+常温でこの結晶構造をとる金属単体の例としては、マグネシウム（Mg）、亜鉛（Zn）、チタン（$\alpha$-Ti）、コバルト（Co）などが知られています。ここでは、Mgを例に可視化してみました。
+
+HCPは、底面の一辺の長さ$a$と高さ$c$の2つの格子定数で表します。ここでは$a = 3.2094$ Å、$c = 5.2103$ Åとしています。
+
+なお、図では見やすいように六角柱の角以外の原子の色を変えていますが、すべて同じMg原子です。
+
+中間の3つの原子は、底面の原子がつくる正三角形の重心の真上にあります。
+
+六角柱に含まれる原子の数は、$\frac{1}{6} \times 12 + \frac{1}{2} \times 2 + 3 = 6$ 個です。球を隙間なく積んだ理想的なHCPでは$c/a \approx 1.633$で、充填率はFCCと同じ約74%です。Mgは$c/a \approx 1.623$で、理想に近い値です。
+
+同じ74%でも、FCCとHCPでは原子の層の重なり方が違います。HCPはABAB…と2層ごと、FCCはABCABC…と3層ごとに同じ配置がくり返されます。
+
+```{python}
+import numpy as np
+import plotly.graph_objects as go
+
+def lattice_hcp_draw(coor, lattice, c, num):
+
+    line=[]
+    for i in range(num):
+        for j in range(i+1, num):
+            distance = np.linalg.norm(coor[i]-coor[j])
+            if np.isclose(distance, lattice):
+                                line.append(coor[i])
+                                line.append(coor[j])
+                                line.append([np.nan, np.nan, np.nan])
+            elif np.isclose(distance, c):
+                    line.append(coor[i])
+                    line.append(coor[j])
+                    line.append([np.nan, np.nan, np.nan])
+    line = np.array(line)
+    
+    color=["black"]*num
+    for i in range(len(coor) - num):
+           color.append("blue")
+           
+    fig = go.Figure(data=[go.Scatter3d(x=coor[:,0], y=coor[:,1], z=coor[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),
+                           go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])
+    
+    fig.update_layout(
+        showlegend=False,
+        height=600,
+        scene=dict(
+            xaxis=dict(title="X", backgroundcolor='rgb(240,240,240)'),
+            yaxis=dict(title="Y", backgroundcolor='rgb(240,240,240)'),
+            zaxis=dict(range=[-0.5, c+0.5],title="Z", backgroundcolor='rgb(240,240,240)'),
+            aspectmode="data"
+        ))
+    
+    
+    return fig.show()
+
+LATTICE_A = 3.2094
+LATTICE_B = 5.2103
+sin_60 = np.sin(np.radians(60))
+
+
+coor_hcp = np.array([[0,0,0],
+                    [LATTICE_A*sin_60, LATTICE_A/2, 0],
+                    [LATTICE_A*sin_60, 3*LATTICE_A/2, 0],
+                    [0, 2*LATTICE_A, 0],
+                    [-LATTICE_A*sin_60, LATTICE_A/2,0],
+                    [-LATTICE_A*sin_60, 3*LATTICE_A/2,0],
+                    [0,0,LATTICE_B],
+                    [LATTICE_A*sin_60, LATTICE_A/2, LATTICE_B],
+                    [LATTICE_A*sin_60, 3*LATTICE_A/2, LATTICE_B],
+                    [0, 2*LATTICE_A, LATTICE_B],
+                    [-LATTICE_A*sin_60, LATTICE_A/2,LATTICE_B],
+                    [-LATTICE_A*sin_60, 3*LATTICE_A/2,LATTICE_B],
+                    [0,LATTICE_A,0],
+                    [0,LATTICE_A,LATTICE_B],
+                    [(3**0.5)/3*LATTICE_A,LATTICE_A, LATTICE_B/2],
+                    [-(3**0.5)/6*LATTICE_A, LATTICE_A/2, LATTICE_B/2],
+                    [-(3**0.5)/6*LATTICE_A, 3*LATTICE_A/2,LATTICE_B/2],
+                    ])
+num_line = 12
+lattice_hcp_draw(coor_hcp, LATTICE_A, LATTICE_B, num_line)
+```
+
+
+# おわりに
+
+今回は簡単な説明のみでしたが、金属結晶のBCC、FCC、HCPの3つをPlotlyで可視化してみました。
+
+Pythonの可視化ツールといえばmatplotlibで、3Dの図も描けます。ただ、今回初めて使ったPlotlyの強みは、何といっても、Webページの上でそのまま図を動かせるところだと思います。
+
+ぜひ上の図をマウスで動かして、いろいろな角度から構造を見てみてください。
+
+この記事のコードは、[Codeのページ](../code.qmd)からダウンロードできます。

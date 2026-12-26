@@ -12,12 +12,14 @@ website:
     card-style: summary_large_image
   navbar:
     left:
-      - text: "ホーム"
+      - text: "Home"
         href: index.qmd
       - text: "Papers"
         href: papers.qmd
       - text: "Blog"
         href: blog.qmd
+      - text: "Code"
+        href: code.qmd
     right:
       - icon: twitter-x
         href: https://x.com/lattice_note

@@ -1,5 +1,54 @@
 [
   {
+    "objectID": "code.html",
+    "href": "code.html",
+    "title": "Code",
+    "section": "",
+    "text": "コード\n内容\n記事\n\n\n\n\ncrystal_structures.py\nBCC・FCC・HCPを3Dで描く\n記事を読む\n\n\n\n動かすには、numpyとplotlyが必要です。"
+  },
+  {
+    "objectID": "blog/2026-12-26-crystal.html",
+    "href": "blog/2026-12-26-crystal.html",
+    "title": "BCC・FCC・HCPをPythonで3D可視化してみた",
+    "section": "",
+    "text": "はじめに\n今回は、Xのアイコン画像にしている以下の結晶構造の画像に関連して、金属結晶のBCC（体心立方格子）、FCC（面心立方格子）、HCP（六方最密構造）の3つを、Pythonの外部ライブラリPlotlyを使って3Dで可視化してみました。\nコードは基本的に自分で書き、詰まったところはAIにヒントをもらいました。\n\n\n\nXのアイコン画像\n\n\n\n\nBCC\nBCCはBody-Centered Cubicの略で、日本語では体心立方格子といいます。高校の化学基礎でも出てくる構造です。\n常温でこの結晶構造をとる金属単体の例としては、鉄（α\\alpha-Fe）、クロム（Cr）、タングステン（W）、ナトリウム（Na）などが知られています。ここでは、α\\alpha-Feを例に可視化してみました。\nそもそも、同じ金属単体でも、温度によって安定な結晶構造が変化することがあります。鉄の場合、室温ではα\\alpha-Feが安定ですが、大気圧で加熱していくと、約912℃でFCC構造のγ\\gamma-Feに変わることが知られています。\nでは、実際にα\\alpha-Feの構造を3Dで見ていきましょう。ここでは、格子定数を2.8665 Å（=2.8665×10−10= 2.8665 \\times 10^{-10} m）としています。\nなお、図では見やすいように中心の原子の色を変えていますが、すべて同じFe原子です。\n\n\nコードを見る\nimport numpy as np\nimport plotly.graph_objects as go\n\nLATTICE_CONST = 2.8665 # 格子定数\n\ncoordinate = np.array([[0,0,0],\n                      [1,0,0],\n                      [0,1,0],\n                      [1,1,0],\n                      [0,0,1],\n                      [1,0,1],\n                      [0,1,1],\n                      [1,1,1],\n                      [0.5,0.5,0.5]])\n\ncoordinate *= LATTICE_CONST\n\nline = []\n\ncolor=[\"black\"]*8\ncolor.append(\"blue\")\nfor i in range(len(coordinate)):\n    for j in range(i + 1, len(coordinate)):\n        distance = np.linalg.norm(coordinate[i] - coordinate[j])\n        if np.isclose(distance, LATTICE_CONST):\n            line.append(coordinate[i])\n            line.append(coordinate[j])\n            line.append([np.nan, np.nan, np.nan])\n\nline = np.array(line)\n\n\nfig = go.Figure(data=[go.Scatter3d(x=coordinate[:,0], y=coordinate[:,1], z=coordinate[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),\n                       go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])\n\nfig.update_layout(\n    showlegend=False,\n    height=600,\n    scene=dict(\n        xaxis=dict(range=[-0.5,3.4],title=\"X\", backgroundcolor='rgb(240,240,240)'),\n        yaxis=dict(range=[-0.5,3.4],title=\"Y\", backgroundcolor='rgb(240,240,240)'),\n        zaxis=dict(range=[-0.5,3.4],title=\"Z\", backgroundcolor='rgb(240,240,240)')\n    ))\n\n\nfig.show()\n\n\n                            \n                                            \n\n\n\n\nFCC\nFCCはFace-Centered Cubicの略で、日本語では面心立方格子といいます。立方体の8つの角と、6つの面の中心に原子がある構造です。\n常温でこの結晶構造をとる金属単体の例としては、アルミニウム（Al）、銅（Cu）、銀（Ag）、金（Au）、ニッケル（Ni）などが知られています。BCCのところで出てきたγ\\gamma-Feも、このFCC構造です。ここでは、Alを例に可視化してみました。\nAlは鉄と違い、大気圧では、室温から融点（約660℃）までFCC構造のまま変わりません。\nでは、実際にAlの構造を3Dで見ていきましょう。ここでは、格子定数を4.05 Å（=4.05×10−10= 4.05 \\times 10^{-10} m）としています。\nなお、図では見やすいように面の中心の原子の色を変えていますが、すべて同じAl原子です。\nBCCと比べると、単位格子に含まれる原子の数が違います。角の原子は8つの格子に、面の中心の原子は2つの格子に共有されているので、\n\nBCC：18×8+1=2\\frac{1}{8} \\times 8 + 1 = 2 個\nFCC：18×8+12×6=4\\frac{1}{8} \\times 8 + \\frac{1}{2} \\times 6 = 4 個\n\nとなります。原子が空間を占める割合（充填率）も、BCCの約68%に対してFCCは約74%で、FCCのほうが原子が密に詰まっています。\n\n\nコードを見る\nimport numpy as np\nimport plotly.graph_objects as go\nAL_LATTICE =4.05\nal_coor=np.array([[0,0,0],\n                      [1,0,0],\n                      [0,1,0],\n                      [1,1,0],\n                      [0,0,1],\n                      [1,0,1],\n                      [0,1,1],\n                      [1,1,1],\n                      [0.5,0.5,0],\n                      [0.5,0,0.5],\n                      [0,0.5,0.5],\n                      [1,0.5,0.5],\n                      [0.5,1,0.5],\n                      [0.5,0.5,1]])\n\nal_coor *= AL_LATTICE\n\nline=[]\n\nfor i in range(8):\n    for j in range(i+1, 8):\n        distance = np.linalg.norm(al_coor[i] - al_coor[j])\n        if np.isclose(distance, AL_LATTICE):\n                    line.append(al_coor[i])\n                    line.append(al_coor[j])\n                    line.append([np.nan, np.nan, np.nan])\n\nline = np.array(line)\n\n\ncolor=[\"black\"]*8\nfor i in range(6):\n       color.append(\"blue\")\n       \nfig = go.Figure(data=[go.Scatter3d(x=al_coor[:,0], y=al_coor[:,1], z=al_coor[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),\n                       go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])\n\nfig.update_layout(\n    showlegend=False,\n    height=600,\n    scene=dict(\n        xaxis=dict(range=[-0.5,AL_LATTICE+0.5],title=\"X\", backgroundcolor='rgb(240,240,240)'),\n        yaxis=dict(range=[-0.5,AL_LATTICE+0.5],title=\"Y\", backgroundcolor='rgb(240,240,240)'),\n        zaxis=dict(range=[-0.5,AL_LATTICE+0.5],title=\"Z\", backgroundcolor='rgb(240,240,240)')\n    ))\n\n\nfig.show()\n\n\n                            \n                                            \n\n\n\n\nHCP\nHCPはHexagonal Close-Packedの略で、日本語では六方最密構造といいます。六角柱の12個の角と上下の面の中心、そして中間の高さに3つの原子がある構造です。\n常温でこの結晶構造をとる金属単体の例としては、マグネシウム（Mg）、亜鉛（Zn）、チタン（α\\alpha-Ti）、コバルト（Co）などが知られています。ここでは、Mgを例に可視化してみました。\nHCPは、底面の一辺の長さaaと高さccの2つの格子定数で表します。ここではa=3.2094a = 3.2094 Å、c=5.2103c = 5.2103 Åとしています。\nなお、図では見やすいように六角柱の角以外の原子の色を変えていますが、すべて同じMg原子です。\n中間の3つの原子は、底面の原子がつくる正三角形の重心の真上にあります。\n六角柱に含まれる原子の数は、16×12+12×2+3=6\\frac{1}{6} \\times 12 + \\frac{1}{2} \\times 2 + 3 = 6 個です。球を隙間なく積んだ理想的なHCPではc/a≈1.633c/a \\approx 1.633で、充填率はFCCと同じ約74%です。Mgはc/a≈1.623c/a \\approx 1.623で、理想に近い値です。\n同じ74%でも、FCCとHCPでは原子の層の重なり方が違います。HCPはABAB…と2層ごと、FCCはABCABC…と3層ごとに同じ配置がくり返されます。\n\n\nコードを見る\nimport numpy as np\nimport plotly.graph_objects as go\n\ndef lattice_hcp_draw(coor, lattice, c, num):\n\n    line=[]\n    for i in range(num):\n        for j in range(i+1, num):\n            distance = np.linalg.norm(coor[i]-coor[j])\n            if np.isclose(distance, lattice):\n                                line.append(coor[i])\n                                line.append(coor[j])\n                                line.append([np.nan, np.nan, np.nan])\n            elif np.isclose(distance, c):\n                    line.append(coor[i])\n                    line.append(coor[j])\n                    line.append([np.nan, np.nan, np.nan])\n    line = np.array(line)\n    \n    color=[\"black\"]*num\n    for i in range(len(coor) - num):\n           color.append(\"blue\")\n           \n    fig = go.Figure(data=[go.Scatter3d(x=coor[:,0], y=coor[:,1], z=coor[:,2], mode='markers', marker=dict(size=5,color=color, opacity=1)),\n                           go.Scatter3d(x=line[:,0], y=line[:,1], z=line[:,2], mode='lines', hoverinfo='skip')])\n    \n    fig.update_layout(\n        showlegend=False,\n        height=600,\n        scene=dict(\n            xaxis=dict(title=\"X\", backgroundcolor='rgb(240,240,240)'),\n            yaxis=dict(title=\"Y\", backgroundcolor='rgb(240,240,240)'),\n            zaxis=dict(range=[-0.5, c+0.5],title=\"Z\", backgroundcolor='rgb(240,240,240)'),\n            aspectmode=\"data\"\n        ))\n    \n    \n    return fig.show()\n\nLATTICE_A = 3.2094\nLATTICE_B = 5.2103\nsin_60 = np.sin(np.radians(60))\n\n\ncoor_hcp = np.array([[0,0,0],\n                    [LATTICE_A*sin_60, LATTICE_A/2, 0],\n                    [LATTICE_A*sin_60, 3*LATTICE_A/2, 0],\n                    [0, 2*LATTICE_A, 0],\n                    [-LATTICE_A*sin_60, LATTICE_A/2,0],\n                    [-LATTICE_A*sin_60, 3*LATTICE_A/2,0],\n                    [0,0,LATTICE_B],\n                    [LATTICE_A*sin_60, LATTICE_A/2, LATTICE_B],\n                    [LATTICE_A*sin_60, 3*LATTICE_A/2, LATTICE_B],\n                    [0, 2*LATTICE_A, LATTICE_B],\n                    [-LATTICE_A*sin_60, LATTICE_A/2,LATTICE_B],\n                    [-LATTICE_A*sin_60, 3*LATTICE_A/2,LATTICE_B],\n                    [0,LATTICE_A,0],\n                    [0,LATTICE_A,LATTICE_B],\n                    [(3**0.5)/3*LATTICE_A,LATTICE_A, LATTICE_B/2],\n                    [-(3**0.5)/6*LATTICE_A, LATTICE_A/2, LATTICE_B/2],\n                    [-(3**0.5)/6*LATTICE_A, 3*LATTICE_A/2,LATTICE_B/2],\n                    ])\nnum_line = 12\nlattice_hcp_draw(coor_hcp, LATTICE_A, LATTICE_B, num_line)\n\n\n                            \n                                            \n\n\n\n\nおわりに\n今回は簡単な説明のみでしたが、金属結晶のBCC、FCC、HCPの3つをPlotlyで可視化してみました。\nPythonの可視化ツールといえばmatplotlibで、3Dの図も描けます。ただ、今回初めて使ったPlotlyの強みは、何といっても、Webページの上でそのまま図を動かせるところだと思います。\nぜひ上の図をマウスで動かして、いろいろな角度から構造を見てみてください。\nこの記事のコードは、Codeのページからダウンロードできます。"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Lattice Note",
+    "section": "",
+    "text": "材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。\n目標は、物性物理とMIを掛け合わせる研究者です。\nPapers を見る Blog を読む X"
+  },
+  {
+    "objectID": "index.html#新着記事",
+    "href": "index.html#新着記事",
+    "title": "Lattice Note",
+    "section": "新着記事",
+    "text": "新着記事\n\n\n\n\n\n\n\n\n\n\nBCC・FCC・HCPをPythonで3D可視化してみた\n\n\n\nPython\n\n結晶\n\n\n\n代表的な3つの金属結晶を、Plotlyで描いてみた\n\n\n\n2026/12/26\n\n\n\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "index.html#今やっていること",
+    "href": "index.html#今やっていること",
+    "title": "Lattice Note",
+    "section": "今やっていること",
+    "text": "今やっていること\n\n勉強中：力学、Python、線形代数学、確率・統計、その他数学\n更新：2026年12月"
+  },
+  {
+    "objectID": "papers.html",
+    "href": "papers.html",
+    "title": "Papers",
+    "section": "",
+    "text": "読んだ論文の内容と、自分なりの解釈をまとめています。"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "材料科学やPython、その他基本的な数学、物理など何でも書いていきます\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBCC・FCC・HCPをPythonで3D可視化してみた\n\n\n\nPython\n\n結晶\n\n\n\n代表的な3つの金属結晶を、Plotlyで描いてみた\n\n\n\n2026/12/26\n\n\n\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
+  },
+  {
     "objectID": "blog/2026-12-24-hello.html",
     "href": "blog/2026-12-24-hello.html",
     "title": "はじめまして",
@@ -33,40 +82,5 @@
     "title": "はじめまして",
     "section": "これからの目標",
     "text": "これからの目標\n目標は、物性物理とMIを掛け合わせる研究者になることです。 材料科学で一番面白いと思っているのが、物性物理学です。それにMIを組み合わせれば、さまざまな社会問題の早い解決につながる新しい材料を開発できると考えています。"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Lattice Note",
-    "section": "",
-    "text": "材料科学を学ぶ学部2年のサイトです。 読んだ論文と、Python・計算材料科学・マテリアルズインフォマティクスについて書いていきます。\n目標は、物性物理とMIを掛け合わせる研究者です。\nPapers を見る Blog を読む X"
-  },
-  {
-    "objectID": "index.html#新着記事",
-    "href": "index.html#新着記事",
-    "title": "Lattice Note",
-    "section": "新着記事",
-    "text": "新着記事\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
-  },
-  {
-    "objectID": "index.html#今やっていること",
-    "href": "index.html#今やっていること",
-    "title": "Lattice Note",
-    "section": "今やっていること",
-    "text": "今やっていること\n\n勉強中：力学、Python、線形代数学、確率・統計、その他数学\n更新：2026年12月"
-  },
-  {
-    "objectID": "papers.html",
-    "href": "papers.html",
-    "title": "Papers",
-    "section": "",
-    "text": "読んだ論文の内容と、自分なりの解釈をまとめています。"
-  },
-  {
-    "objectID": "blog.html",
-    "href": "blog.html",
-    "title": "Blog",
-    "section": "",
-    "text": "材料科学やPython、その他基本的な数学、物理など何でも書いていきます\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nはじめまして\n\n\n\n自己紹介\n\n\n\n自己紹介と、このサイトで書いていくこと\n\n\n\n2026/12/24\n\n\n\n\n\n\n一致なし"
   }
 ]

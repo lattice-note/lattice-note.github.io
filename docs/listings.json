@@ -2,12 +2,14 @@
   {
     "listing": "/index.html",
     "items": [
+      "/blog/2026-12-26-crystal.html",
       "/blog/2026-12-24-hello.html"
     ]
   },
   {
     "listing": "/blog.html",
     "items": [
+      "/blog/2026-12-26-crystal.html",
       "/blog/2026-12-24-hello.html"
     ]
   }
