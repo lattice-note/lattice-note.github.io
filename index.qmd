@@ -21,7 +21,7 @@ listing:
 
 目標は、物性物理とMIを掛け合わせる研究者です。
 
-[Papers を見る](papers.qmd){.home-button} [Blog を読む](blog.qmd){.home-button} [X](https://x.com/lattice_note){.home-button}
+[Papers を見る](papers.qmd){.home-button} [Blog を読む](blog.qmd){.home-button} [Code を使う](code.qmd){.home-button} [X](https://x.com/lattice_note){.home-button}
 
 ::: {.grid}
 
