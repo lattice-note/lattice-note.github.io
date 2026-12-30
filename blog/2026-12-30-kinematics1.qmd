@@ -1,0 +1,133 @@
+---
+title: "位置・速度・加速度の関係"
+description: "位置を微分すると速度、もう一度微分すると加速度になることを、例題とPythonのグラフで確かめる"
+date: 2026-12-30
+categories: [Python, 力学]
+image: kinematics1_header.png
+draft: false
+---
+
+## はじめに
+
+今回から、現在勉強中（復習）の力学について、アウトプットもかねて記事としてあげていこうと思います。
+初回は、位置を微分すると速度、もう一度微分すると加速度となるという、運動学の超基礎の定義についてです。
+
+## 位置と変位
+
+まず、位置についてです。例えば、2次元の質点の運動を考えてみましょう。この場合、質点の存在する場所を一番簡単に記述するには、二次元直交座標で記述することだと考えます。ここで、その座標を $(x, y)$ としましょう。
+
+大学以降の力学については、基本的に位置ベクトルを用いて記述します。
+位置ベクトルを $\boldsymbol{r}$ とし、基本単位ベクトルをx軸、y軸それぞれ $\boldsymbol{i}, \boldsymbol{j}$ とすると、位置ベクトルは $\boldsymbol{r} = x\boldsymbol{i} + y\boldsymbol{j}$ と書けます。
+
+次に、位置の変化を考えましょう。これを変位といいます。
+位置ベクトルで記述するなら、
+
+$$
+\Delta \boldsymbol{r} = \boldsymbol{r}(t + \Delta t) - \boldsymbol{r}(t)
+$$
+
+となります。
+
+## 速度
+
+速度は、単位時間当たりの変位と書けます。つまり、時間間隔を $\Delta t$ とすると、
+
+$$
+\bar{\boldsymbol{v}} = \frac{\Delta \boldsymbol{r}}{\Delta t}
+$$
+
+と書けます。これは平均の速度と考えられます。ここで、時間間隔 $\Delta t$ を限りなく0に近づけたとき、瞬間の速度は
+
+$$
+\boldsymbol{v} = \lim_{\Delta t \to 0} \frac{\boldsymbol{r}(t+\Delta t) - \boldsymbol{r}(t)}{\Delta t} = \frac{d\boldsymbol{r}}{dt}
+$$
+
+と書けます。ここで、微分の定義を見直しましょう。
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+$$
+
+$f$ を $\boldsymbol{r}$、$x$ を $t$、$h$ を $\Delta t$ に置きかえると、瞬間の速度の式と同じ形になります。
+これより、$\boldsymbol{r}$ の時間微分が $\boldsymbol{v}$ となることがわかります。
+
+## 加速度
+
+加速度は、単位時間当たりの速度の変化と書くことができます。そのため、速度と同様に考えると、
+
+$$
+\bar{\boldsymbol{a}} = \frac{\Delta \boldsymbol{v}}{\Delta t}
+$$
+
+と書けます。これは平均の加速度と考えられ、時間間隔 $\Delta t$ を限りなく0に近づけたとき、瞬間の加速度は
+
+$$
+\boldsymbol{a} = \lim_{\Delta t \to 0} \frac{\boldsymbol{v}(t+\Delta t) - \boldsymbol{v}(t)}{\Delta t} = \frac{d\boldsymbol{v}}{dt} = \frac{d^2\boldsymbol{r}}{dt^2}
+$$
+
+と書けます。これより、加速度は速度の時間微分であり、位置の二階微分であることがわかります。
+
+## 例題
+
+簡単な例を考えてみましょう。ここでは、一直線上を動く質点を考えます。位置を
+
+$$
+x(t) = t^3 - 6t^2 + 9t
+$$
+
+としましょう。この時、上の定義より、速度 $v(t)$ は
+
+$$
+v(t) = \frac{dx}{dt} = 3t^2 - 12t + 9
+$$
+
+と書くことができます。同様に、この速度を時間微分して、
+
+$$
+a(t) = \frac{dv}{dt} = 6t - 12
+$$
+
+と書くことができます。このように、例題でも時間と位置・速度・加速度の関係を見ることができました。
+
+## Pythonでの実践
+
+では、例題の簡単な可視化を、Pythonを使ってやってみました。
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+
+t = np.linspace(0,5,500)
+x_t = t**3 - 6*t**2 + 9 *t
+v_t = 3*t**2 - 12*t + 9
+a_t = 6*t - 12
+
+fig, ax = plt.subplots(figsize=(7, 5))
+
+ax.plot(t, x_t, label=r"$x = t^3 - 6t^2 + 9t$", linewidth=2)
+ax.plot(t, v_t, label=r"$v = 3t^2 - 12t + 9$", linewidth=2)
+ax.plot(t, a_t, label=r"$a = 6t - 12$", linewidth=2)
+
+ax.axhline(0, color="black", linewidth=0.8)
+ax.axvline(0, color="black", linewidth=0.8)
+
+ax.grid(True, linestyle="--", alpha=0.6)
+
+ax.set_xlabel("t[s]")
+ax.set_ylabel("x[m], v[m/s], a[m/s²]")
+ax.legend()
+fig.suptitle("Position, Velocity, and Acceleration vs. Time")
+plt.tight_layout()
+plt.show()
+```
+
+$v = 0$ になる $t = 1$ と $t = 3$ で、$x$ が山と谷になっています。
+
+**単位の違う3つの量を重ねているので、線同士の交点に物理的な意味はありません。**
+
+この記事のコードは、[Codeのページ](../code.qmd)からダウンロードできます。
+
+## おわりに
+
+今回は力学の最初の回として、位置・速度・加速度の関係について簡単に書き、Pythonで例題の可視化を行ってみました。高校生でも知っている人が多い内容だと思います。
+次は、極座標（2D, 3D）と、円筒座標について簡単にまとめようと思っています。

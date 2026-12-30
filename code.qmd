@@ -6,5 +6,5 @@ description: "記事で使ったコードの置き場"
 | コード | 内容 | 記事 |
 |---|---|---|
 | [crystal_structures.py](code/crystal_structures.py){download="crystal_structures.py"} | BCC・FCC・HCPを3Dで描く | [記事を読む](blog/2026-12-26-crystal.qmd) |
-
-動かすには、`numpy`と`plotly`が必要です。
+| [kinematics1.py](code/kinematics1.py){download="kinematics1.py"} | 位置・速度・加速度のグラフを描く | [記事を読む](blog/2026-12-30-kinematics1.qmd) |
+動かすには、`numpy`のほかに、結晶のコードは`plotly`、位置・速度・加速度のコードは`matplotlib`が必要です。
